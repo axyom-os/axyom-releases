@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: 'Branch or commit of ferbogar-uk/axyom-v01 to build'
+        description: 'Branch or commit of axyom-os/axyom-v01 to build'
         required: true
         default: 'axyom-redesign-backup'
 
@@ -29,7 +29,7 @@ jobs:
       - name: Check out AXYOM source (private, read-only token)
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
-          repository: ferbogar-uk/axyom-v01
+          repository: axyom-os/axyom-v01
           ref: ${{ inputs.ref }}
           token: ${{ secrets.AXYOM_SOURCE_TOKEN }}
           path: src
@@ -121,7 +121,7 @@ jobs:
           echo "Version $VERSION"
           gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "v$VERSION" -R "$GITHUB_REPOSITORY" --target main --draft \
-              --title "AXYOM $VERSION" --notes "AXYOM $VERSION for Windows (unsigned). Built from ferbogar-uk/axyom-v01 @ ${{ inputs.ref }}."
+              --title "AXYOM $VERSION" --notes "AXYOM $VERSION for Windows (unsigned). Built from axyom-os/axyom-v01 @ ${{ inputs.ref }}."
 
       - name: Package installer and publish release
         working-directory: src/packages/electron
@@ -131,7 +131,7 @@ jobs:
           # Unsigned build: no certificate on this runner.
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
           ALLOW_UNSIGNED_WINDOWS_BUILD: 'true'
-          # Publishes to this repo (package.json build.publish -> ferbogar-uk/axyom-releases).
+          # Publishes to this repo (package.json build.publish -> axyom-os/axyom-releases).
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --win nsis --x64 --publish always
 
